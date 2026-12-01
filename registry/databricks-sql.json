@@ -1,0 +1,11 @@
+{
+  "id": "databricks-sql",
+  "source": {
+    "url": "https://github.com/garridolecca/rustgis-databricks/releases/download/v0.4.0/databricks-sql-0.4.0.rgplugin",
+    "sha256": "1c610014750808b1326ee53d1f3902b6cf6a15638b3252b0ddd7f97355948e9e"
+  },
+  "categories": [
+    "Data",
+    "Vector"
+  ]
+}
