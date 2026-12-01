@@ -76,7 +76,9 @@ SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 PERMISSIONS = {"edit", "files", "network"}
 PARAM_KINDS = {"layer", "vectorLayer", "polygonLayer", "pointLayer", "field", "numericField", "number", "text", "choice", "bool", "file"}
 # RustGIS's (crates/plugins/src/panel.rs, KINDS): a form since #1539, a pick since #1643.
-PANEL_KINDS = {"text", "checkbox", "slider", "button", "tree", "form", "choice", "date", "range", "pick"}
+PANEL_KINDS = {"text", "checkbox", "slider", "button", "tree", "form", "choice", "tabs", "date", "range", "pick"}
+# A tab row is a dropdown drawn as tabs (panel.rs: options, default and value as a choice's).
+CHOICE_KINDS = {"choice", "tabs"}
 # What a pick asks for on the map: a point (when unset) or a box.
 PICK_SHAPES = {"point", "box"}
 # A dropdown's (choice's) most options, and the longest option id.
@@ -524,10 +526,10 @@ def check_panel_item(item: dict, kind: str, where: str) -> None:
     elif kind != "tree" and item.get("search", False):
         problem(f"{where}: search is for trees")
     options = item.get("options", [])
-    if kind != "choice" and "options" in item:
-        problem(f"{where}: options are for dropdowns (choice)")
+    if kind not in CHOICE_KINDS and "options" in item:
+        problem(f"{where}: options are for dropdowns and tab rows (choice, tabs)")
     ids: list[str] = []
-    if kind == "choice":
+    if kind in CHOICE_KINDS:
         if not isinstance(options, list) or len(options) > PANEL_CHOICES:
             problem(f"{where}: a dropdown's options are a list of at most {PANEL_CHOICES:,}")
             return
@@ -548,11 +550,11 @@ def check_panel_item(item: dict, kind: str, where: str) -> None:
         default = item["default"]
         if kind == "checkbox" and not isinstance(default, bool):
             problem(f"{where}: a checkbox's default is true or false")
-        elif kind == "choice" and default not in ids:
+        elif kind in CHOICE_KINDS and default not in ids:
             problem(f"{where}: a dropdown's default is the id of one of its options")
         elif kind == "date" and not panel_date(default):
             problem(f"{where}: a date's default is a date written YYYY-MM-DD")
-        elif kind not in ("checkbox", "choice", "date"):
+        elif kind not in ("checkbox", "date") and kind not in CHOICE_KINDS:
             problem(f"{where}: only checkboxes, sliders, ranges, dropdowns and dates have a default")
         return
     if not isinstance(item.get("steps", False), bool):
