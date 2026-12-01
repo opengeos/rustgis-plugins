@@ -45,6 +45,14 @@ class PanelFormTests(unittest.TestCase):
     def test_unknown_kind_still_rejected(self):
         self.assertTrue(self.check({"kind": "forms", "id": "config"}))
 
+    def test_tabs_are_checked_as_a_choice(self):
+        tabs = {"kind": "tabs", "id": "section", "command": "refresh", "default": "a",
+                "options": [{"id": "a", "label": "A"}, {"id": "b", "label": "B"}]}
+        self.assertEqual(self.check(tabs), [])
+        for change in ({"default": "missing"}, {"options": [{"id": "a"}, {"id": "a"}]}, {"options": "a"}):
+            with self.subTest(change=change):
+                self.assertTrue(self.check({**tabs, **change}))
+
     def test_unknown_fields_follow_host_serde_behavior(self):
         # Fields are supplied in command replies, not PanelItemDecl. Serde ignores unknown
         # declaration keys; the 64-field/256-choice runtime limits do not apply here.
