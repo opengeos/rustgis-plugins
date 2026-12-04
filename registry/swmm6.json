@@ -1,0 +1,12 @@
+{
+  "id": "swmm6",
+  "source": {
+    "url": "https://github.com/scott-jeffers/swmm6-rustgis/releases/download/v0.4.1/swmm6-0.4.1.rgplugin",
+    "sha256": "9c6b0c2461cf2f7d47617e1db16ebaf58e5dc2319e3a002c20ac0e0575a8c58b"
+  },
+  "categories": [
+    "Hydrology",
+    "Analysis",
+    "Vector"
+  ]
+}
