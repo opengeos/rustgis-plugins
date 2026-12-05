@@ -1,8 +1,8 @@
 {
   "id": "brasildata",
   "source": {
-    "url": "https://github.com/elpidioassinaturas/BrasilData/releases/download/v0.1.85/brasildata-0.1.85.rgplugin",
-    "sha256": "0c6f44c86362a98485c3829ab114bb8eed8e44b0669bbd4d50c6e41658df9440"
+    "url": "https://github.com/elpidioassinaturas/BrasilData/releases/download/v0.1.88/brasildata-0.1.88.rgplugin",
+    "sha256": "df0e4741b3fba7162201f6d00e8a154c4e497fe401b7bdf2d02555d1aa5aa66c"
   },
   "categories": [
     "Data"
