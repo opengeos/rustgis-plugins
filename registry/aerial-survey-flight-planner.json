@@ -1,0 +1,12 @@
+{
+  "id": "aerial-survey-flight-planner",
+  "source": {
+    "url": "https://github.com/MustafaMohammedain/aerial-survey-flight-planner/releases/download/v1.0.1/aerial-survey-flight-planner-1.0.1.rgplugin",
+    "sha256": "4c93ae840dbfd3b7422fc49234490c9a55c48fec08909fb6e7e6779348aab79b"
+  },
+  "categories": [
+    "Vector",
+    "Analysis",
+    "Utilities"
+  ]
+}
