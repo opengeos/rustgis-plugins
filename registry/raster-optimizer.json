@@ -1,8 +1,8 @@
 {
   "id": "raster-optimizer",
   "source": {
-    "url": "https://github.com/MustafaMohammedain/raster_optimizer/releases/download/v1.0.0/raster-optimizer-1.0.0.rgplugin",
-    "sha256": "c608e3a0cf8e25c4212032e825c24bda94dd0323771cd44f2382b46ff78675d9"
+    "url": "https://github.com/MustafaMohammedain/raster_optimizer/releases/download/v1.0.1/raster-optimizer-1.0.1.rgplugin",
+    "sha256": "5d286a53c7742ea8d069925619f91fd519b27379ee52e4fac03785e209b1d7a4"
   },
   "categories": [
     "Raster",
