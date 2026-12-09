@@ -1,0 +1,10 @@
+{
+  "id": "datape",
+  "source": {
+    "url": "https://github.com/lefcgis/DataPe/releases/download/v0.1.0/datape-0.1.0.rgplugin",
+    "sha256": "f1daed889d928226b2c712ead3652cc1b1b6d58288c70c03a74f38cede7ed2b1"
+  },
+  "categories": [
+    "Data"
+  ]
+}
