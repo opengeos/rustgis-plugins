@@ -2,16 +2,16 @@
   "id": "rustplanetx",
   "source": {
     "windows": {
-      "url": "https://github.com/Valery35/rustplanetx/releases/download/v0.7.1/rustplanetx-0.7.1-windows.rgplugin",
-      "sha256": "b5c194c8a8b3120574194e984f3bf3d000cd609e00206f26cde4e2aa2931c431"
+      "url": "https://github.com/Valery35/rustplanetx/releases/download/v0.7.4/rustplanetx-0.7.4-windows.rgplugin",
+      "sha256": "7613748cc6bed34f42d4f6237c743ae68b0353d9f2b897b7cfb3290e41cd9581"
     },
     "linux": {
-      "url": "https://github.com/Valery35/rustplanetx/releases/download/v0.7.1/rustplanetx-0.7.1-linux.rgplugin",
-      "sha256": "93613cfb524b83d0720ed6ad248029253be21d0d892062c2a1728683c2a59443"
+      "url": "https://github.com/Valery35/rustplanetx/releases/download/v0.7.4/rustplanetx-0.7.4-linux.rgplugin",
+      "sha256": "3023c343ba0145e8f9002197b1b6453cd89234114e52ef01e22e3e6c28714728"
     },
     "macos": {
-      "url": "https://github.com/Valery35/rustplanetx/releases/download/v0.7.1/rustplanetx-0.7.1-macos.rgplugin",
-      "sha256": "a81fef2872eed6ed7e50226023538eba98f3af43d8ac0b3daa586f9802f95449"
+      "url": "https://github.com/Valery35/rustplanetx/releases/download/v0.7.4/rustplanetx-0.7.4-macos.rgplugin",
+      "sha256": "94b654a0d7a20016e59d1ccb853d8ce78aaf4e1325d4dec86f596823d7ba6641"
     }
   },
   "categories": [
