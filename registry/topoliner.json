@@ -1,8 +1,8 @@
 {
   "id": "topoliner",
   "source": {
-    "url": "https://github.com/Valery35/topoliner-rustgis/releases/download/rustgis-v0.1.4/topoliner-0.1.4.rgplugin",
-    "sha256": "60969f4aee1cbe3fa4f451e87ab2f928712a8f02835b1926a954a8315db2f1ef"
+    "url": "https://github.com/Valery35/topoliner-rustgis/releases/download/rustgis-v0.1.5/topoliner-0.1.5.rgplugin",
+    "sha256": "eaabc78a3f918b2eb0fbc313f59c33377777f7cc6f61ce1a74114fb5b035e8dd"
   },
   "categories": [
     "Analysis",
