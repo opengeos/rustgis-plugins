@@ -74,7 +74,7 @@ ID_RE = re.compile(r"^[a-z][a-z0-9-]{0,63}$")
 VERSION_RE = re.compile(r"^\d+(\.\d+){0,2}([-+][0-9A-Za-z]+(\.[0-9A-Za-z]+)*)*$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 PERMISSIONS = {"edit", "files", "network"}
-PARAM_KINDS = {"layer", "vectorLayer", "polygonLayer", "pointLayer", "field", "numericField", "number", "text", "choice", "bool", "file"}
+PARAM_KINDS = {"layer", "vectorLayer", "polygonLayer", "pointLayer", "field", "numericField", "number", "text", "choice", "bool", "file", "folder"}
 # RustGIS's (crates/plugins/src/panel.rs, KINDS): a form since #1539, a pick since #1643.
 PANEL_KINDS = {"text", "checkbox", "slider", "button", "tree", "form", "choice", "tabs", "date", "range", "pick"}
 # A tab row is a dropdown drawn as tabs (panel.rs: options, default and value as a choice's).
@@ -346,9 +346,12 @@ def check_manifest(m: dict, where: str) -> None:
         for p in t.get("params", []):
             if p.get("kind") not in PARAM_KINDS:
                 problem(f"{where}: tool {t.get('id')}: parameter {p.get('name')!r} has unknown kind {p.get('kind')!r}")
-            # RustGIS hands a tool a file only with `files`, and filters its picker by plain extensions.
-            if p.get("kind") == "file" and "files" not in m.get("permissions", []):
-                problem(f"{where}: tool {t.get('id')}: file parameter {p.get('name')!r} needs the 'files' permission")
+            # Match RustGIS 0.11's process-only folder picker and files permission.
+            kind = p.get("kind")
+            if kind in ("file", "folder") and "files" not in m.get("permissions", []):
+                problem(f"{where}: tool {t.get('id')}: {kind} parameter {p.get('name')!r} needs the 'files' permission")
+            if kind == "folder" and (runtime != "process" or p.get("mode", "contents") != "contents"):
+                problem(f"{where}: tool {t.get('id')}: folder parameter {p.get('name')!r} requires a process plugin and no file mode")
             exts = p.get("extensions", [])
             if not isinstance(exts, list) or len(exts) > 16 or not all(isinstance(e, str) and EXTENSION_RE.fullmatch(e) for e in exts):
                 problem(f"{where}: tool {t.get('id')}: parameter {p.get('name')!r} has invalid extensions (letters and digits, no dot)")
