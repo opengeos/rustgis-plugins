@@ -25,4 +25,3 @@ class FolderTests(unittest.TestCase):
                 }, "test")
                 self.assertEqual(not build.problems, valid, build.problems)
         build.problems.clear()
-
