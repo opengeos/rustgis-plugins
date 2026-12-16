@@ -1,8 +1,8 @@
 {
   "id": "polish-geodata",
   "source": {
-    "url": "https://github.com/Wolren/rustgis-polish-geodata/releases/download/v0.3.1/polish-geodata-0.3.1.rgplugin",
-    "sha256": "384abc02a82d6fd6d7165e00f34133411854c78f103bc6877a9e10b8d6415c33"
+    "url": "https://github.com/Wolren/rustgis-polish-geodata/releases/download/v0.4.0/polish-geodata-0.4.0.rgplugin",
+    "sha256": "0deb76c08a3fefab6eec440031663f9f7f33e32ceada5f8cfba1cdfb5d87441a"
   },
   "categories": [
     "Data",
