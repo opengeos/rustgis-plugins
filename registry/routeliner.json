@@ -1,8 +1,8 @@
 {
   "id": "routeliner",
   "source": {
-    "url": "https://github.com/Valery35/routeliner-rustgis/releases/download/rustgis-v0.2.5/routeliner-0.2.5.rgplugin",
-    "sha256": "05de663830fd642ef8b0b0f70632786b9023b8dfc4e0a373b76c1ed69519e844"
+    "url": "https://github.com/Valery35/routeliner-rustgis/releases/download/rustgis-v0.2.6/routeliner-0.2.6.rgplugin",
+    "sha256": "56def28bcb62fc1bfd58d7efa7331095995f756bf9197a763ab6dc186cfe3328"
   },
   "categories": [
     "Vector",
