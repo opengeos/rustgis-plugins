@@ -1,0 +1,13 @@
+{
+  "id": "capas-espana",
+  "source": {
+    "url": "https://github.com/robermaps/rustgis-capas-espana/releases/download/v0.1.0/capas-espana-0.1.0.rgplugin",
+    "sha256": "5a8ab3310db0d5228a21c4d071a8421fde795ddeced17a8f61689225546eba7a"
+  },
+  "categories": [
+    "Basemaps",
+    "Data",
+    "Imagery",
+    "Cartography"
+  ]
+}
