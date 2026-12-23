@@ -1,8 +1,8 @@
 {
   "id": "mergin-bridge",
   "source": {
-    "url": "https://github.com/lefcgis/mergin-bridge/releases/download/v0.1.0/mergin-bridge-0.1.0.rgplugin",
-    "sha256": "f8da65af6d991fa4f053d707166d32d6617d325c39e1b218be0db9a658f43b53"
+    "url": "https://github.com/lefcgis/mergin-bridge/releases/download/v0.1.1/mergin-bridge-0.1.1.rgplugin",
+    "sha256": "bb5f319b0c8abca7f4d131030531ce3b3d96d01d873e3523e369012d69d8d9d3"
   },
   "categories": [
     "Data"
