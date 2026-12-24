@@ -1,0 +1,13 @@
+{
+  "id": "france-geodata",
+  "source": {
+    "url": "https://github.com/FadiChaaban/rustgis-france-geodata/releases/download/v0.1.0/france-geodata-0.1.0.rgplugin",
+    "sha256": "321d30d25884de73742ad5777f881a65cd855fbf96609394f21c315f8eda3e41"
+  },
+  "categories": [
+    "Basemaps",
+    "Data",
+    "Imagery",
+    "Cartography"
+  ]
+}
