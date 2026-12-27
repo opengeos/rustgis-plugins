@@ -1,8 +1,8 @@
 {
   "id": "isoliner",
   "source": {
-    "url": "https://github.com/Valery35/isoliner-rustgis/releases/download/rustgis-v0.1.54/isoliner-0.1.54.rgplugin",
-    "sha256": "fbe569267afe5c6e5e06d22908a4d2e0ad6eacdbb568ac87da64adfdf264e09c"
+    "url": "https://github.com/Valery35/isoliner-rustgis/releases/download/rustgis-v0.2.0/isoliner-0.2.0.rgplugin",
+    "sha256": "b6125f9aa0a5353ed0163b8d729fdc24115645e6019abb8770be827c38b015ff"
   },
   "categories": [
     "Analysis",
