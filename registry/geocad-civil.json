@@ -1,0 +1,12 @@
+{
+  "id": "geocad-civil",
+  "source": {
+    "url": "https://github.com/arielsrossi/rustgis-geocad-civil/releases/download/v0.2.0/geocad-civil-0.2.0.rgplugin",
+    "sha256": "a30041463ec1b2735d3ff33b0bea64fa57caf89ec5fde969b556fb53429321ab"
+  },
+  "categories": [
+    "Analysis",
+    "Terrain",
+    "Hydrology"
+  ]
+}
