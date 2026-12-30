@@ -120,7 +120,10 @@ runner's network there.
 - that the package's id matches its registry file.
 
 It writes `dist/registry.json`. Then `python scripts/smoke.py` loads every package into the real
-`rustgis-cli` and runs its tools on the World Atlas sample.
+`rustgis-cli` and runs its tools on the World Atlas sample. That sample is in degrees. When a
+plugin's tools need other data (a layer in metres, a terrain), add an entry to
+`scripts/smoke_inputs.json` in the same pull request: the `setup` commands that load the data,
+such as the plugin's own example command, and each tool's parameters.
 
 An automated Claude Code review also comments on each pull request: on the permissions, the
 commands the plugin runs and its manifest, and, for a package published elsewhere, on what the
