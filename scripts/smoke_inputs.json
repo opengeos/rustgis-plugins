@@ -1,0 +1,59 @@
+{
+  "geocad-civil": {
+    "setup": [
+      "plugin:geocad-civil/exemplo-loteamento",
+      "plugin:geocad-civil/exemplo-estrada",
+      "gp.run={\"tool\": \"plugin:geocad-civil/alinhamento\", \"params\": {\"pis\": \"Road - PIs\"}}"
+    ],
+    "tools": {
+      "tin": {
+        "pontos": "Subdivision - terrain",
+        "campoZ": "z"
+      },
+      "curvas-de-nivel": {
+        "pontos": "Subdivision - terrain",
+        "campoZ": "z"
+      },
+      "cota-no-terreno": {
+        "pontos": "Subdivision - terrain",
+        "campoZ": "z",
+        "consulta": "Subdivision - structures"
+      },
+      "perfil": {
+        "pontos": "Road - terrain",
+        "campoZ": "z",
+        "eixo": "Design axis"
+      },
+      "corte-e-aterro": {
+        "pontos": "Subdivision - terrain",
+        "campoZ": "z",
+        "areas": "Subdivision - pad",
+        "cota": 835
+      },
+      "memorial": {
+        "lotes": "Subdivision - pad"
+      },
+      "alinhamento": {
+        "pis": "Road - PIs"
+      },
+      "corredor": {
+        "pontos": "Road - terrain",
+        "campoZ": "z",
+        "pis": "Road - PIs",
+        "greide": "Road - profile grade"
+      },
+      "plato": {
+        "pontos": "Subdivision - terrain",
+        "campoZ": "z",
+        "areas": "Subdivision - pad",
+        "equilibrio": true
+      },
+      "rede": {
+        "pontos": "Subdivision - terrain",
+        "campoZ": "z",
+        "estruturas": "Subdivision - structures",
+        "tubos": "Subdivision - pipes"
+      }
+    }
+  }
+}

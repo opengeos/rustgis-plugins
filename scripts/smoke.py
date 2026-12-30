@@ -12,6 +12,10 @@ check tests the plugin, and a service can refuse a runner's address whatever the
 command that needs no parameters runs too (a failure there is reported but doesn't fail the check,
 since a command may need a selection or a layer the sample doesn't have).
 
+The sample is in degrees and has no terrain, axes or pipes. A plugin whose tools need other data has
+an entry in scripts/smoke_inputs.json: `setup` commands that load it, run before each tool, and the
+parameters of each tool, in place of the ones above. Its tools must succeed on them like any other.
+
 A process plugin ("runtime": "process") runs from its unpacked files, so it is installed into a
 scratch plugins folder first (`rustgis-cli plugins install`), run as installed, and uninstalled.
 When the manifest declares `python`, installation also prepares its environment with uv,
@@ -40,6 +44,8 @@ MAX_PACKAGE = 64 * 1024 * 1024
 # A sample layer for each layer kind, and a field of it.
 SAMPLE = {"polygonLayer": "Countries", "pointLayer": "Cities", "vectorLayer": "Countries", "layer": "Countries"}
 FIELDS = {"field": "name", "numericField": "pop_est"}
+# Plugins whose tools need other data than the sample: the commands that load it, and each tool's parameters.
+INPUTS = json.loads((ROOT / "scripts" / "smoke_inputs.json").read_text(encoding="utf-8"))
 
 
 # Installing a process plugin can download Python and its packages.
@@ -251,9 +257,14 @@ def exercise(cli: str, package: Path, pid: str, manifest: dict, env: dict, insta
             continue
         r = run(cli, package, [cid], env, installed)
         print(f"   command {c['id']}: {'ok' if r.returncode == 0 else 'failed (allowed): ' + r.stderr.strip()}")
+    inputs = INPUTS.get(pid, {})
+    given = inputs.get("tools", {})
+    for tid in sorted(set(given) - {t["id"] for t in manifest.get("tools", [])}):
+        print(f"error: smoke_inputs.json names a tool the plugin doesn't have: {tid}")
+        failures += 1
     for t in manifest.get("tools", []):
-        params, skip = {}, False
-        for p in t.get("params", []):
+        params, skip = given.get(t["id"], {}), False
+        for p in t.get("params", []) if t["id"] not in given else []:
             if p["kind"] in SAMPLE:
                 params[p["name"]] = SAMPLE[p["kind"]]
             elif p["kind"] in FIELDS:
@@ -263,8 +274,9 @@ def exercise(cli: str, package: Path, pid: str, manifest: dict, env: dict, insta
         if skip:
             print(f"   tool {t['id']}: skipped (a required parameter has no default)")
             continue
+        setup = inputs.get("setup", []) if t["id"] in given else []
         cmd = "gp.run=" + json.dumps({"tool": f"plugin:{pid}/{t['id']}", "params": params})
-        r = run(cli, package, [cmd], env, installed)
+        r = run(cli, package, [*setup, cmd], env, installed)
         if r.returncode == 0:
             print(f"   tool {t['id']}: ok")
             continue
